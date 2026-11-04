@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-tc-theme="midnight">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,17 +33,6 @@
   <!-- Terminal prompt favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060a15'/%3E%3Cpath d='M16 22l8 10-8 10' fill='none' stroke='%237fd6ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32 42h14' stroke='%23b9a8ff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 
-  <script>
-    (function () {
-      var theme = "midnight";
-      try {
-        var stored = localStorage.getItem("tc-theme");
-        if (stored === "graphite" || stored === "midnight" || stored === "parchment") theme = stored;
-      } catch (e) {}
-      document.documentElement.setAttribute("data-tc-theme", theme);
-    })();
-  </script>
-
   <!-- JSON-LD Structured Data for Google (SEO Rich Snippets) -->
   <script type="application/ld+json">
   {
@@ -71,8 +60,7 @@
       --font-code: Consolas, "Courier New", monospace;
     }
     html { min-height: 100%; background: var(--tc-page); }
-    html[data-tc-theme="graphite"], html[data-tc-theme="midnight"] { color-scheme: dark; }
-    html[data-tc-theme="parchment"] { color-scheme: light; }
+    html { color-scheme: dark; }
     body {
       min-height: 100vh;
       margin: 0;
@@ -94,91 +82,7 @@
     #terminal-concept h1, #terminal-concept h2, #terminal-concept h3, #terminal-concept p, #terminal-concept pre { margin: 0; }
     #terminal-concept pre { font-family: var(--tc-mono); }
     #terminal-concept .tc-wrap { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 1160px; margin: 0 auto; padding: 14px 20px 44px; }
-    #terminal-concept .tc-toolbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding: 8px 0;
-      background: var(--tc-page-bar);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--tc-line);
-    }
-    #terminal-concept .tc-brand {
-      color: var(--tc-fg);
-      font-family: var(--tc-mono);
-      font-size: 11px;
-      letter-spacing: 0.01em;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    #terminal-concept .tc-brand span { color: var(--tc-muted); }
-    #terminal-concept .tc-brand:hover span { color: var(--tc-accent); }
-    #terminal-concept .tc-toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    #terminal-concept .tc-palettes { display: flex; flex-wrap: wrap; gap: 5px; }
-    #terminal-concept .tc-palette {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 28px;
-      padding: 0 9px;
-      border: 1px solid var(--tc-line);
-      border-radius: 999px;
-      background: transparent;
-      color: var(--tc-muted);
-      font: inherit;
-      font-family: var(--tc-mono);
-      font-size: 10px;
-      cursor: pointer;
-    }
-    #terminal-concept .tc-palette:hover { color: var(--tc-fg); background: var(--tc-panel2); }
-    #terminal-concept .tc-palette.is-active { color: var(--tc-fg); background: var(--tc-panel2); border-color: var(--tc-accent); }
-    #terminal-concept .tc-swatch { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(127, 127, 127, 0.35); flex: none; }
-    #terminal-concept .tc-swatch--graphite { background: linear-gradient(135deg, #0b0e10 50%, #f0a35e 50%); }
-    #terminal-concept .tc-swatch--midnight { background: linear-gradient(135deg, #070c17 50%, #7fd6ff 50%); }
-    #terminal-concept .tc-swatch--parchment { background: linear-gradient(135deg, #f2ecdf 50%, #b4552d 50%); }
-    #terminal-concept .tc-replay {
-      min-height: 28px;
-      padding: 0 9px;
-      border: 1px solid var(--tc-line);
-      border-radius: 999px;
-      background: transparent;
-      color: var(--tc-muted);
-      font: inherit;
-      font-family: var(--tc-mono);
-      font-size: 10px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    #terminal-concept .tc-replay:hover { color: var(--tc-fg); background: var(--tc-panel2); }
-
-    /* Themes */
-    html[data-tc-theme="graphite"] {
-      --tc-bg: #090b0d;
-      --tc-panel: #101417;
-      --tc-panel2: #141a1e;
-      --tc-fg: #eeeae1;
-      --tc-muted: #8d959d;
-      --tc-line: rgba(238, 234, 225, 0.13);
-      --tc-accent: #f0a35e;
-      --tc-accent2: #8fd6bd;
-      --tc-chrome: #0d1113;
-      --tc-chrome-fg: #8d959d;
-      --tc-glow: rgba(240, 163, 94, 0.2);
-      --tc-warn: #e08a6c;
-      --tc-scan: rgba(238, 234, 225, 0.022);
-      --tc-page: #050607;
-      --tc-page-bar: rgba(5, 6, 7, 0.8);
-      --tc-page-glow: rgba(240, 163, 94, 0.06);
-      --tc-window-line: rgba(238, 234, 225, 0.16);
-      --tc-window-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
-    }
-    html[data-tc-theme="midnight"] {
+    :root {
       --tc-bg: #060a15;
       --tc-panel: #0c1324;
       --tc-panel2: #111b31;
@@ -193,33 +97,10 @@
       --tc-warn: #ff9fbb;
       --tc-scan: rgba(232, 239, 252, 0.022);
       --tc-page: #03060f;
-      --tc-page-bar: rgba(3, 6, 15, 0.8);
       --tc-page-glow: rgba(127, 214, 255, 0.07);
       --tc-window-line: rgba(232, 239, 252, 0.17);
       --tc-window-shadow: 0 30px 70px rgba(0, 0, 5, 0.55);
     }
-    html[data-tc-theme="parchment"] {
-      --tc-bg: #f2ecdf;
-      --tc-panel: #f8f3e9;
-      --tc-panel2: #eae2d2;
-      --tc-fg: #1b241d;
-      --tc-muted: #6b7567;
-      --tc-line: rgba(27, 36, 29, 0.16);
-      --tc-accent: #b4552d;
-      --tc-accent2: #35674a;
-      --tc-chrome: #e6ded0;
-      --tc-chrome-fg: #6b7567;
-      --tc-glow: rgba(180, 85, 45, 0.12);
-      --tc-warn: #a33b25;
-      --tc-scan: rgba(27, 36, 29, 0.022);
-      --tc-page: #e8e0d0;
-      --tc-page-bar: rgba(232, 224, 208, 0.85);
-      --tc-page-glow: rgba(180, 85, 45, 0.07);
-      --tc-window-line: rgba(27, 36, 29, 0.22);
-      --tc-window-shadow: 0 28px 60px rgba(70, 55, 35, 0.2);
-    }
-    html[data-tc-theme="parchment"] #terminal-concept .tc-scene-base { opacity: 0.7; }
-    html[data-tc-theme="parchment"] #terminal-concept .tc-monitor-screen { box-shadow: inset 0 0 24px rgba(70, 55, 35, 0.14); }
     #terminal-concept .tc-browser {
       overflow: hidden;
       border: 1px solid var(--tc-window-line);
@@ -385,7 +266,6 @@
     #terminal-concept .tc-contact-links span:last-child { color: var(--tc-accent2); }
     #terminal-concept .tc-contact-links a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; overflow-wrap: anywhere; }
     #terminal-concept .tc-contact-links a:hover { color: var(--tc-accent); border-bottom-color: var(--tc-accent); }
-    #terminal-concept #work, #terminal-concept #stack, #terminal-concept #contact { scroll-margin-top: 58px; }
     #terminal-concept .tc-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 22px; border-top: 1px solid var(--tc-line); background: var(--tc-panel); color: var(--tc-muted); font-size: 7.5px; }
     #terminal-concept .tc-foot span:last-child { color: var(--tc-accent2); }
     #terminal-concept .tc-foot .tc-caret { width: 5px; height: 10px; margin: 0 0 0 3px; vertical-align: -1px; }
@@ -473,12 +353,6 @@
       #terminal-concept .tc-startup-hint { display: none; }
       #terminal-concept .tc-skip { margin-left: auto; }
       #terminal-concept .tc-wrap { padding: 10px 12px 32px; }
-      #terminal-concept .tc-toolbar { gap: 6px; padding: 7px 0; }
-      #terminal-concept .tc-brand { font-size: 10px; }
-      #terminal-concept .tc-palette { min-height: 27px; padding: 0 7px; }
-      #terminal-concept .tc-palette-label { display: none; }
-      #terminal-concept .tc-replay { min-height: 27px; padding: 0 8px; font-size: 9.5px; }
-      #terminal-concept #work, #terminal-concept #stack, #terminal-concept #contact { scroll-margin-top: 52px; }
     }
     @media (max-width: 720px) {
       #terminal-concept .tc-startup-body { padding: 16px 14px 24px; }
@@ -498,18 +372,6 @@
 <body>
 <div id="terminal-concept">
 <div class="tc-wrap" id="top">
-    <div class="tc-toolbar">
-      <a class="tc-brand" href="#top">savyasachi<span>.mishra</span></a>
-      <div class="tc-toolbar-right">
-        <div class="tc-palettes" role="group" aria-label="Terminal palette">
-          <button type="button" class="tc-palette" data-tc-theme="graphite" aria-label="Graphite palette" aria-pressed="false"><span class="tc-swatch tc-swatch--graphite" aria-hidden="true"></span><span class="tc-palette-label">Graphite</span></button>
-          <button type="button" class="tc-palette is-active" data-tc-theme="midnight" aria-label="Midnight palette" aria-pressed="true"><span class="tc-swatch tc-swatch--midnight" aria-hidden="true"></span><span class="tc-palette-label">Midnight</span></button>
-          <button type="button" class="tc-palette" data-tc-theme="parchment" aria-label="Parchment palette" aria-pressed="false"><span class="tc-swatch tc-swatch--parchment" aria-hidden="true"></span><span class="tc-palette-label">Parchment</span></button>
-        </div>
-        <button type="button" class="tc-replay" id="tcReplay">Replay intro ↻</button>
-      </div>
-    </div>
-
     <div class="tc-browser" id="tcBrowser">
       <div class="tc-chrome">
         <span class="tc-dots"><i></i><i></i><i></i></span>
@@ -779,7 +641,6 @@
       var boot = document.getElementById("tcBoot");
       var progressEl = document.getElementById("tcProgress");
       var progressLabel = document.getElementById("tcProgressLabel");
-      var replayButton = document.getElementById("tcReplay");
       var startup = document.getElementById("tcStartup");
       var cmdEl = document.getElementById("tcCmd");
       var bannerEl = document.getElementById("tcBanner");
@@ -1006,7 +867,7 @@
         startupSchedule(function () { finishStartup(); }, cursor + 1200, token);
       }
 
-      var pageBlocks = Array.prototype.slice.call(root.querySelectorAll(".tc-toolbar, .tc-statusbar, .tc-hero, .tc-divider, .tc-work, .tc-split, .tc-foot"));
+      var pageBlocks = Array.prototype.slice.call(root.querySelectorAll(".tc-statusbar, .tc-hero, .tc-divider, .tc-work, .tc-split, .tc-foot"));
 
       function setPageInert(on) {
         pageBlocks.forEach(function (el) {
@@ -1079,29 +940,6 @@
         }
       });
 
-      replayButton.addEventListener("click", startStartup);
-
-      var paletteButtons = Array.prototype.slice.call(root.querySelectorAll("[data-tc-theme]"));
-      var themeMeta = document.querySelector('meta[name="theme-color"]');
-      var THEME_COLORS = { graphite: "#050607", midnight: "#03060f", parchment: "#e8e0d0" };
-      function setTheme(name) {
-        if (!THEME_COLORS[name]) name = "midnight";
-        document.documentElement.setAttribute("data-tc-theme", name);
-        if (themeMeta) themeMeta.setAttribute("content", THEME_COLORS[name]);
-        paletteButtons.forEach(function (item) {
-          var active = item.getAttribute("data-tc-theme") === name;
-          item.classList.toggle("is-active", active);
-          item.setAttribute("aria-pressed", active ? "true" : "false");
-        });
-      }
-      paletteButtons.forEach(function (button) {
-        button.addEventListener("click", function () {
-          var theme = button.getAttribute("data-tc-theme");
-          setTheme(theme);
-          try { localStorage.setItem("tc-theme", theme); } catch (e) {}
-        });
-      });
-      setTheme(document.documentElement.getAttribute("data-tc-theme") || "midnight");
 
       var actionButtons = Array.prototype.slice.call(root.querySelectorAll("[data-tc-target]"));
       actionButtons.forEach(function (button) {
