@@ -33,6 +33,22 @@
   <!-- Terminal prompt favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060a15'/%3E%3Cpath d='M16 22l8 10-8 10' fill='none' stroke='%237fd6ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32 42h14' stroke='%23b9a8ff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 
+  <script>
+    (function () {
+      function fit() {
+        var width = document.documentElement.clientWidth;
+        var scale = Math.min(1.8, Math.max(1, width / 1200));
+        document.documentElement.style.setProperty("--tc-zoom", String(Math.round(scale * 1000) / 1000));
+      }
+      fit();
+      var frame = 0;
+      window.addEventListener("resize", function () {
+        if (frame) cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(fit);
+      }, { passive: true });
+    })();
+  </script>
+
   <!-- JSON-LD Structured Data for Google (SEO Rich Snippets) -->
   <script type="application/ld+json">
   {
@@ -81,7 +97,7 @@
     #terminal-concept *, #terminal-concept *::before, #terminal-concept *::after { box-sizing: border-box; }
     #terminal-concept h1, #terminal-concept h2, #terminal-concept h3, #terminal-concept p, #terminal-concept pre { margin: 0; }
     #terminal-concept pre { font-family: var(--tc-mono); }
-    #terminal-concept .tc-wrap { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 1160px; margin: 0 auto; padding: 14px 20px 44px; }
+    #terminal-concept .tc-wrap { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 1160px; margin: 0 auto; padding: 14px 20px 44px; zoom: var(--tc-zoom, 1); }
     :root {
       --tc-bg: #060a15;
       --tc-panel: #0c1324;
